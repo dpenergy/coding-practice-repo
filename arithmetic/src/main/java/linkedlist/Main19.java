@@ -1,7 +1,7 @@
 package linkedlist;
 
-import linkedlist.pojo.TreeNode;
-import linkedlist.util.BinaryTreeUtils;
+import binarytree.util.BinaryTreeUtils;
+import binarytree.pojo.TreeNode;
 
 // 二叉树：递归序
 public class Main19 {

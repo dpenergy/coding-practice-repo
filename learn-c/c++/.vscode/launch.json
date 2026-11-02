@@ -1,0 +1,21 @@
+// 调试启动配置：按 F5 编译并调试当前打开的文件
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "g++.exe - 生成和调试活动文件",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${fileDirname}\\${fileBasenameNoExtension}.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "${fileDirname}",
+            "environment": [],
+            // true = 弹出独立控制台窗口（cin 输入最稳）；改成 false 则在集成终端里运行
+            "externalConsole": true,
+            "MIMode": "gdb",
+            "miDebuggerPath": "D:\\5_my_download\\MinGW\\mingw64\\bin\\gdb.exe",
+            "preLaunchTask": "C/C++: g++.exe 编译活动文件"
+        }
+    ]
+}

@@ -1,4 +1,4 @@
-package linkedlist.pojo;
+package binarytree.pojo;
 
 public class TreeNode {
     public int value;

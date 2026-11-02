@@ -1,0 +1,31 @@
+// 编译任务配置：按 Ctrl+Shift+B 编译当前打开的文件
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "type": "cppbuild",
+            "label": "C/C++: g++.exe 编译活动文件",
+            "command": "D:\\5_my_download\\MinGW\\mingw64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "-Wall",
+                "-std=gnu++17",
+                "${file}",
+                "-o",
+                "${fileDirname}\\${fileBasenameNoExtension}.exe"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "使用 g++ 编译当前打开的文件（生成同名 .exe，带 -g 调试信息）"
+        }
+    ]
+}
