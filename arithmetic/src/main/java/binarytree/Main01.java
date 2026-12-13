@@ -6,7 +6,7 @@ import binarytree.util.BinaryTreeUtils;
 // 用来练习二叉树的相关代码
 public class Main01 {
     public static void main(String[] args) {
-        TreeNode root = BinaryTreeUtils.binaryTreeGenerator(500, 1, 10000);
+        TreeNode root = BinaryTreeUtils.generateBinaryTree(500, 1, 10000);
         //BinaryTreeUtils.printBinaryTree(root);
         myBinaryPrinter(root);
     }

@@ -16,7 +16,8 @@ public class Sort {
         //testInsertionSort();
         //testMergeSort();
         //testQuickSort();
-        testBucketSort();
+        //testBucketSort();
+        testHeapSort();
     }
 
     private static void testBubbleSort() {
@@ -63,9 +64,17 @@ public class Sort {
     }
 
     private static void testBucketSort() {
-        int[] arr = new int[]{5,4,100,200,11,1,35,9,23,45,99,0,5,3,7,8,1};
+        int[] arr = new int[]{5,4,1000,100,200,11,1,35,9,23,45,99,0,5,3,7,8,1};
 
         bucketSort(arr,0,arr.length-1);
+
+        Utils.printArray(arr);
+    }
+
+    private static void testHeapSort() {
+        int[] arr = new int[]{5,4,1000,100,200,2500,11,1,35,9,23,45,99,0,5,3,7,8,1};
+
+        heapSort(arr,arr.length-1);
 
         Utils.printArray(arr);
     }
@@ -246,5 +255,62 @@ public class Sort {
         }
 
         return degree;
+    }
+
+    /**
+     * 大根堆能直接实现升序排序，小根堆是直接实现倒叙排序
+     * 堆排序，利用堆结构的有序性维护，实现排序功能，但堆结构功能不止这些
+     * 堆排序的起始索引必须是0
+     * @param end 结束索引
+     */
+    public static void heapSort(int[] arr,int end) {
+        int[] heap = new int[end+1];
+        for (int i = 0; i < end+1; i++) {
+            heapInsert(heap,i,arr[i]);
+        }
+
+        for(int i = end; i > 0; i--) { // 当i=0时就是自己和自己交换，所以不用等于0
+            Utils.swap(heap,0,i);
+            heapify(heap,0,i); // 原本的size是i+1，但是移动后size应该变小一所以是i
+        }
+
+        System.arraycopy(heap,0,arr,0,end+1);
+    }
+    public static void heapInsert(int[] arr, int heapSize, int num) {
+        // 程序员自己确保heapSize再arr的长度范围内
+        if(heapSize == arr.length) {
+            System.out.println("arr堆空间已经满了！！！");
+            return;
+        }
+
+        arr[heapSize] = num;
+        int index = heapSize;
+        while(arr[(index-1)/2] < arr[index]) { // -1/2=0(向0取整) 所以 index等于0之后是arr[0] < arr[0] 条件不会通过所以会停止
+            Utils.swap(arr,index,(index-1)/2);
+            index =  (index-1)/2;
+        }
+    }
+    public static void heapify(int[] arr,int index,int heapSize) {
+        // 当前的使用环境，index都是0，不需要向上调整，但是为了功能的健壮性保留了这部分代码
+        // 首先判断是否需要向上调整
+        while(arr[(index-1)/2] < arr[index]) {
+            Utils.swap(arr,index,(index-1)/2);
+            index =  (index-1)/2;
+        }
+
+        // 判断是否需要向下调整
+        while(index * 2 +1 < heapSize) {
+            int maxIndex = index * 2 +1;
+            if(index * 2 +2 < heapSize) {
+                maxIndex = arr[index*2+1] > arr[index*2+2] ? index * 2 +1 : index*2+2;
+            }
+
+            maxIndex = arr[index] > arr[maxIndex] ? index : maxIndex;
+            Utils.swap(arr,index,maxIndex);
+
+            if(index == maxIndex) break;
+            index = maxIndex;
+        }
+
     }
 }
